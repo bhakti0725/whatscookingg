@@ -5,6 +5,8 @@ Pulse answers one question: *what's actually working for me?* You log your Insta
 reach, and the Insights page turns that into patterns: best format, best time of day, best
 hashtags, and whether longer captions, questions or emoji help.
 
+**Live:** https://pulse-trend-analyser.vercel.app
+
 No Instagram API and no scraping. Everything is data you already have.
 
 **Stack:** Next.js (App Router), TypeScript, Redux Toolkit, PostgreSQL, Recharts, Jest and
