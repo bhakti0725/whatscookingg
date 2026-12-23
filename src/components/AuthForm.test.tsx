@@ -1,12 +1,12 @@
 import { screen, waitFor } from '@testing-library/react';
-import { goTo } from '@/lib/navigate';
-import { mockApi, renderWithStore, sentBody } from '@/test/utils';
+import { goTo } from '@/lib/api-client';
+import { mockApi, renderWithStore, sentBody } from '@/test-utils';
 import AuthForm from './AuthForm';
 
 const bhakti = { id: 1, username: 'bhakti', email: 'b@example.com' };
 
 test('logs in and opens the dashboard', async () => {
-  const fetchMock = mockApi({ 'POST /api/auth/login': { body: { user: bhakti } } });
+  const fetchMock = mockApi({ 'POST /api/session': { body: { user: bhakti } } });
   const { user, store } = renderWithStore(<AuthForm mode="login" />);
 
   await user.type(screen.getByLabelText('Email'), 'b@example.com');
@@ -20,7 +20,7 @@ test('logs in and opens the dashboard', async () => {
 
 test('shows the server error on a wrong password and stays on the page', async () => {
   mockApi({
-    'POST /api/auth/login': { status: 401, body: { error: 'Invalid email or password' } },
+    'POST /api/session': { status: 401, body: { error: 'Invalid email or password' } },
   });
   const { user } = renderWithStore(<AuthForm mode="login" />);
 

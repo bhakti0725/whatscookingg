@@ -1,25 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
-const display = localFont({
-  src: '../fonts/space-grotesk-latin-wght-normal.woff2',
-  weight: '300 700',
-  variable: '--font-space-grotesk',
-});
-
-const body = localFont({
-  src: '../fonts/inter-latin-wght-normal.woff2',
-  weight: '100 900',
-  variable: '--font-inter',
-});
-
-const mono = localFont({
-  src: [
-    { path: '../fonts/ibm-plex-mono-latin-400-normal.woff2', weight: '400' },
-    { path: '../fonts/ibm-plex-mono-latin-500-normal.woff2', weight: '500' },
-  ],
+const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
+const body = Inter({ subsets: ['latin'], variable: '--font-inter' });
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
   variable: '--font-plex-mono',
 });
 

@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import type { NextRequest } from 'next/server';
-import { jsonError, readBody, sessionResponse } from '@/lib/api-server';
+import { jsonError, readBody, sessionResponse } from '@/lib/auth';
 import { getPool } from '@/lib/db';
 import type { User } from '@/lib/types';
 

@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import type { Insights } from '@/lib/types';
 import { saveResults } from '@/store/posts-slice';
-import { makePost, mockApi, renderWithStore } from '@/test/utils';
+import { makePost, mockApi, renderWithStore } from '@/test-utils';
 import InsightsView from './InsightsView';
 
 // jsdom has no layout, so Recharts can't draw. Check the data it is given instead.

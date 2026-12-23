@@ -11,17 +11,17 @@ interface AuthState {
 export const initialAuthState: AuthState = { user: null, status: 'idle', error: null };
 
 export const login = createAsyncThunk('auth/login', (body: { email: string; password: string }) =>
-  api<{ user: User }>('/auth/login', 'POST', body)
+  api<{ user: User }>('/session', 'POST', body)
 );
 
 export const signup = createAsyncThunk(
   'auth/signup',
   (body: { username: string; email: string; password: string }) =>
-    api<{ user: User }>('/auth/signup', 'POST', body)
+    api<{ user: User }>('/signup', 'POST', body)
 );
 
 export const logout = createAsyncThunk('auth/logout', () =>
-  api<{ ok: true }>('/auth/logout', 'POST')
+  api<{ ok: true }>('/session', 'DELETE')
 );
 
 const authSlice = createSlice({

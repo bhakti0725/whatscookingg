@@ -2,8 +2,8 @@
 
 import { useState, type FormEvent } from 'react';
 import { login, signup } from '@/store/auth-slice';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { goTo } from '@/lib/navigate';
+import { useAppDispatch, useAppSelector } from '@/store';
+import { goTo } from '@/lib/api-client';
 
 const COPY = {
   login: { submit: 'Log in', busy: 'Logging in…' },

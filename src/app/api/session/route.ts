@@ -1,9 +1,10 @@
 import bcrypt from 'bcryptjs';
-import type { NextRequest } from 'next/server';
-import { jsonError, readBody, sessionResponse } from '@/lib/api-server';
+import { NextResponse, type NextRequest } from 'next/server';
+import { SESSION_COOKIE, jsonError, readBody, sessionResponse } from '@/lib/auth';
 import { getPool } from '@/lib/db';
 import type { User } from '@/lib/types';
 
+/** Log in */
 export async function POST(req: NextRequest) {
   const { email, password } = await readBody(req);
 
@@ -27,4 +28,11 @@ export async function POST(req: NextRequest) {
     console.error(err);
     return jsonError('Could not log in', 500);
   }
+}
+
+/** Log out */
+export function DELETE() {
+  const res = NextResponse.json({ ok: true });
+  res.cookies.delete(SESSION_COOKIE);
+  return res;
 }

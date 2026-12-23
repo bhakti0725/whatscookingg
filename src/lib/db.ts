@@ -18,3 +18,6 @@ export function getPool(): Pool {
   }
   return globalForPg.pool;
 }
+
+export const POST_COLUMNS =
+  'id, format, caption_text, hashtags, posted_at, likes, comments, reach, results_logged';

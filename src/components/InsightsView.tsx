@@ -3,10 +3,9 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import type { Average, Insights, PostFormat } from '@/lib/types';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store';
 import { fetchInsights } from '@/store/insights-slice';
 import LoadError from './LoadError';
-import StatCard from './StatCard';
 
 // Recharts is by far the heaviest dependency, so it loads after the rest of the page.
 const EngagementChart = dynamic(() => import('./EngagementChart'), { ssr: false });
@@ -47,6 +46,15 @@ const DIVIDER_BARS = Array.from(
   { length: 40 },
   (_, i) => `${Math.round(50 + Math.sin(i / 2) * 40)}%`
 );
+
+function StatCard({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="stat-card">
+      <div className="label">{label}</div>
+      <div className="value">{value}</div>
+    </div>
+  );
+}
 
 function InsightCard({
   title,

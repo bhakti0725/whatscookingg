@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { makePost, mockApi, renderWithStore, sentBody } from '@/test/utils';
+import { makePost, mockApi, renderWithStore, sentBody } from '@/test-utils';
 import Dashboard from './Dashboard';
 
 test('shows an empty state when nothing is logged', async () => {

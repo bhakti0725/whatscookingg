@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import StoreProvider from '@/store/StoreProvider';
+import { StoreProvider } from '@/store';
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (

@@ -1,8 +1,17 @@
 import { NextResponse } from 'next/server';
-import { jsonError, readBody, withUser } from '@/lib/api-server';
-import { getPool } from '@/lib/db';
-import { POST_COLUMNS, isWallClockTime } from '@/lib/posts-query';
+import { jsonError, readBody, withUser } from '@/lib/auth';
+import { POST_COLUMNS, getPool } from '@/lib/db';
 import { POST_FORMATS, type Post, type PostFormat } from '@/lib/types';
+
+/** Accepts what <input type="datetime-local"> sends: "2026-12-20T18:30", seconds optional. */
+function isWallClockTime(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(value)) {
+    return false;
+  }
+  // Date rolls 31 Feb over to 3 March, so check that it comes back unchanged.
+  const date = new Date(`${value}Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
 
 export const GET = withUser('Could not fetch posts', async (_req, user) => {
   const { rows } = await getPool().query<Post>(

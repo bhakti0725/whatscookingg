@@ -1,9 +1,36 @@
+// Loaded before every test file (see jest.config.ts), and imported for the helpers below.
+import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 import { Provider } from 'react-redux';
 import type { Post } from '@/lib/types';
 import { makeStore, type RootState } from '@/store';
+
+// Real page loads don't exist in jsdom, so record where the app tried to go instead.
+jest.mock('@/lib/api-client', () => ({
+  ...jest.requireActual('@/lib/api-client'),
+  goTo: jest.fn(),
+}));
+
+// jsdom has no layout: treat everything as on screen.
+global.IntersectionObserver = class {
+  constructor(private callback: IntersectionObserverCallback) {}
+  observe() {
+    this.callback(
+      [{ isIntersecting: true } as IntersectionObserverEntry],
+      this as unknown as IntersectionObserver
+    );
+  }
+  unobserve() {}
+  disconnect() {}
+} as unknown as typeof IntersectionObserver;
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  // Each test decides what the API answers with mockApi().
+  global.fetch = jest.fn(() => Promise.reject(new Error('Unexpected API call')));
+});
 
 /** Renders with the real Redux store, so tests cover component + slice together. */
 export function renderWithStore(ui: ReactElement, preloadedState?: Partial<RootState>) {

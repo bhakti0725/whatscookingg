@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { withUser } from '@/lib/api-server';
+import { withUser } from '@/lib/auth';
 import { analyseCaptions, type CaptionRow } from '@/lib/caption-insights';
 import { getPool } from '@/lib/db';
 import type { Insights } from '@/lib/types';

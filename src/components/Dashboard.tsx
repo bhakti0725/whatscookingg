@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store';
 import { fetchPosts, selectPendingCount, selectPosts } from '@/store/posts-slice';
 import LoadError from './LoadError';
 import PostForm from './PostForm';

@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { selectPosts } from '@/store/posts-slice';
-import { makePost, mockApi, renderWithStore, sentBody } from '@/test/utils';
+import { makePost, mockApi, renderWithStore, sentBody } from '@/test-utils';
 import PostForm from './PostForm';
 
 test('needs a posting time before it saves', async () => {

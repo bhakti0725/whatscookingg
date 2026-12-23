@@ -24,9 +24,9 @@ docker run --name pulse-db -e POSTGRES_PASSWORD=postgres \
 Then:
 
 ```bash
+psql postgresql://postgres:postgres@localhost:5432/trend_analyser -f db/schema.sql
 npm install
 cp .env.example .env.local    # then set JWT_SECRET, e.g. from: openssl rand -base64 32
-npm run db:setup              # creates the tables, safe to re-run
 npm run dev                   # http://localhost:3000
 ```
 
@@ -42,15 +42,13 @@ npm run dev                   # http://localhost:3000
 ```
 db/schema.sql         Tables
 src/
-├── proxy.ts          Sends signed-out visitors to /login
 ├── app/
 │   ├── (auth)/       Login and signup pages
 │   ├── (app)/        Dashboard and Insights, behind login
 │   └── api/          REST endpoints
-├── components/       UI, with tests next to each component
+├── components/       UI, with tests next to the main components
 ├── store/            Redux Toolkit store: auth, posts and insights slices
-├── lib/              Database, session and insight calculations
-└── test/             Test setup and helpers
+└── lib/              Database, auth, API client and insight calculations
 ```
 
 ## Design decisions
@@ -76,4 +74,4 @@ src/
 
 1. Import the repository in Vercel. It detects Next.js, so no build settings are needed.
 2. Add a Postgres database (Neon works) and set `DATABASE_URL` and `JWT_SECRET`.
-3. Run `db/schema.sql` once against that database, for example with `npm run db:setup`.
+3. Run `db/schema.sql` once against that database, for example in the provider's SQL editor.

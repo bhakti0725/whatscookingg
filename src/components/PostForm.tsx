@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import type { PostFormat } from '@/lib/types';
-import { useAppDispatch } from '@/store/hooks';
+import { useAppDispatch } from '@/store';
 import { createPost } from '@/store/posts-slice';
 
 function parseHashtags(input: string): string[] {

@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { goTo } from '@/lib/navigate';
+import { goTo } from '@/lib/api-client';
 import { logout } from '@/store/auth-slice';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store';
 
 const LINKS = [
   { href: '/', label: 'Dashboard' },
